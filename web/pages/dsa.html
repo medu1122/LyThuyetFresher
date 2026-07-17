@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSA - Cau Truc Du Lieu & Giai Thuat | SystemEX Fresher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .algorithm-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .tab-btn {
+      padding: 0.75rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+    
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--text-primary);
+    }
+    
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .sort-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1.5rem;
+    }
+    
+    .sort-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    
+    .complexity-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    
+    .complexity-item {
+      font-family: monospace;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+    
+    .complexity-item.best { background: rgba(34, 197, 94, 0.2); color: var(--secondary); }
+    .complexity-item.avg { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+    .complexity-item.worst { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+    
+    .code-block {
+      background: #0d1117;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+    
+    .code-block .code-header {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .code-block pre {
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+    
+    .code-block code {
+      color: #c9d1d9;
+    }
+    
+    .keyword { color: #ff7b72; }
+    .string { color: #a5d6ff; }
+    .number { color: #79c0ff; }
+    .comment { color: #8b949e; }
+    .function { color: #d2a8ff; }
+    
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .comparison-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .comparison-card h4 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .comparison-card.arraylist { border-left: 4px solid #6366f1; }
+    .comparison-card.linkedlist { border-left: 4px solid #22c55e; }
+    
+    .op-list {
+      list-style: none;
+    }
+    
+    .op-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    
+    .op-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .op-list .complexity {
+      font-family: monospace;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+    
+    .complexity.fast { background: rgba(34, 197, 94, 0.2); color: var(--secondary); }
+    .complexity.slow { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+    .complexity.medium { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+
+    @media (max-width: 768px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <div class="logo-icon">SE</div>
+        <div class="logo-text">System<span>EX</span></div>
+      </div>
+      <nav class="nav">
+        <a href="../index.html" class="nav-link">Trang chu</a>
+        <a href="oop.html" class="nav-link">OOP</a>
+        <a href="dsa.html" class="nav-link active">DSA</a>
+        <a href="sql.html" class="nav-link">SQL</a>
+        <a href="testing.html" class="nav-link">Testing</a>
+      </nav>
+      <button class="mobile-menu-btn">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="page-content">
+    <div class="breadcrumb">
+      <a href="../index.html">Trang chu</a>
+      <span>/</span>
+      <span>DSA</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Cau Truc Du Lieu & Giai Thuat</h1>
+      <div class="meta">
+        <span>&#128202; Sap xep, Tim kiem, List, Stack, Queue</span>
+        <span>&#9733; Chu de trong tam</span>
+      </div>
+    </div>
+
+    <!-- Algorithm Tabs -->
+    <div class="algorithm-tabs">
+      <button class="tab-btn active" onclick="showTab('sorting')">Sap Xep</button>
+      <button class="tab-btn" onclick="showTab('list')">ArrayList vs LinkedList</button>
+      <button class="tab-btn" onclick="showTab('search')">Tim Kiem</button>
+      <button class="tab-btn" onclick="showTab('stackqueue')">Stack & Queue</button>
+    </div>
+
+    <!-- Sorting Tab -->
+    <div id="sorting" class="tab-content active">
+      <div class="content-section">
+        <h2>3 Thuong Toan Sap Xep Co Ban</h2>
+        
+        <!-- Bubble Sort -->
+        <div class="sort-card">
+          <h3><span style="color: #f59e0b;">1.</span> Bubble Sort</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+            So sanh <strong>hai phan tu lien ke</strong> va <strong>doi cho</strong> neu sai thu tu. Lap lai den khi khong con doi cho.
+          </p>
+          <div class="complexity-bar">
+            <span style="color: var(--text-muted);">Do phuc tap:</span>
+            <span class="complexity-item best">Best O(n)</span>
+            <span class="complexity-item avg">Avg O(n²)</span>
+            <span class="complexity-item worst">Worst O(n²)</span>
+          </div>
+          
+          <div class="code-block">
+            <div class="code-header">BubbleSort.java</div>
+            <pre><code><span class="keyword">public void</span> <span class="function">bubbleSort</span>(<span class="keyword">int</span>[] arr) {
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < arr.length - <span class="number">1</span>; i++) {
+        <span class="keyword">boolean</span> swapped = <span class="keyword">false</span>;
+        
+        <span class="keyword">for</span> (<span class="keyword">int</span> j = <span class="number">0</span>; j < arr.length - <span class="number">1</span> - i; j++) {
+            <span class="keyword">if</span> (arr[j] > arr[j + <span class="number">1</span>]) {
+                <span class="comment">// Doi cho</span>
+                <span class="keyword">int</span> temp = arr[j];
+                arr[j] = arr[j + <span class="number">1</span>];
+                arr[j + <span class="number">1</span>] = temp;
+                swapped = <span class="keyword">true</span>;
+            }
+        }
+        
+        <span class="keyword">if</span> (!swapped) <span class="keyword">break</span>; <span class="comment">// Da sap xep xong</span>
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Selection Sort -->
+        <div class="sort-card">
+          <h3><span style="color: #ec4899;">2.</span> Selection Sort</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+            Tim <strong>phan tu nho nhat</strong> trong phan chua sap xep, <strong>dua len dau</strong>.
+          </p>
+          <div class="complexity-bar">
+            <span style="color: var(--text-muted);">Do phuc tap:</span>
+            <span class="complexity-item worst">O(n²)</span>
+            <span class="complexity-item worst">O(n²)</span>
+            <span class="complexity-item worst">O(n²)</span>
+          </div>
+          
+          <div class="code-block">
+            <div class="code-header">SelectionSort.java</div>
+            <pre><code><span class="keyword">public void</span> <span class="function">selectionSort</span>(<span class="keyword">int</span>[] arr) {
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < arr.length - <span class="number">1</span>; i++) {
+        <span class="keyword">int</span> minIdx = i;
+        
+        <span class="keyword">for</span> (<span class="keyword">int</span> j = i + <span class="number">1</span>; j < arr.length; j++) {
+            <span class="keyword">if</span> (arr[j] < arr[minIdx]) {
+                minIdx = j;
+            }
+        }
+        
+        <span class="comment">// Doi cho</span>
+        <span class="keyword">int</span> temp = arr[minIdx];
+        arr[minIdx] = arr[i];
+        arr[i] = temp;
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Insertion Sort -->
+        <div class="sort-card">
+          <h3><span style="color: #22c55e;">3.</span> Insertion Sort</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+            Chen tung phan tu vao <strong> dung vi tri</strong> trong phan mang da sap xep (ben trai).
+          </p>
+          <div class="complexity-bar">
+            <span style="color: var(--text-muted);">Do phuc tap:</span>
+            <span class="complexity-item best">Best O(n)</span>
+            <span class="complexity-item avg">Avg O(n²)</span>
+            <span class="complexity-item worst">Worst O(n²)</span>
+          </div>
+          
+          <div class="code-block">
+            <div class="code-header">InsertionSort.java</div>
+            <pre><code><span class="keyword">public void</span> <span class="function">insertionSort</span>(<span class="keyword">int</span>[] arr) {
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">1</span>; i < arr.length; i++) {
+        <span class="keyword">int</span> key = arr[i];
+        <span class="keyword">int</span> j = i - <span class="number">1</span>;
+        
+        <span class="keyword">while</span> (j >= <span class="number">0</span> && arr[j] > key) {
+            arr[j + <span class="number">1</span>] = arr[j];
+            j--;
+        }
+        
+        arr[j + <span class="number">1</span>] = key;
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="content-section">
+          <h2>So Sanh Do Phuc Tap</h2>
+          
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Thuong Toan</th>
+                  <th>Best</th>
+                  <th>Average</th>
+                  <th>Worst</th>
+                  <th>Bo Nho</th>
+                  <th>On Dinhh</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Bubble Sort</td>
+                  <td><span class="complexity fast">O(n)</span></td>
+                  <td><span class="complexity slow">O(n²)</span></td>
+                  <td><span class="complexity slow">O(n²)</span></td>
+                  <td>O(1)</td>
+                  <td style="color: var(--secondary);">Co</td>
+                </tr>
+                <tr>
+                  <td>Selection Sort</td>
+                  <td><span class="complexity slow">O(n²)</span></td>
+                  <td><span class="complexity slow">O(n²)</span></td>
+                  <td><span class="complexity slow">O(n²)</span></td>
+                  <td>O(1)</td>
+                  <td style="color: var(--danger);">Khong</td>
+                </tr>
+                <tr>
+                  <td>Insertion Sort</td>
+                  <td><span class="complexity fast">O(n)</span></td>
+                  <td><span class="complexity slow">O(n²)</span></td>
+                  <td><span class="complexity slow">O(n²)</span></td>
+                  <td>O(1)</td>
+                  <td style="color: var(--secondary);">Co</td>
+                </tr>
+                <tr>
+                  <td>Merge Sort</td>
+                  <td><span class="complexity fast">O(n log n)</span></td>
+                  <td><span class="complexity fast">O(n log n)</span></td>
+                  <td><span class="complexity fast">O(n log n)</span></td>
+                  <td>O(n)</td>
+                  <td style="color: var(--secondary);">Co</td>
+                </tr>
+                <tr>
+                  <td>Quick Sort</td>
+                  <td><span class="complexity fast">O(n log n)</span></td>
+                  <td><span class="complexity fast">O(n log n)</span></td>
+                  <td><span class="complexity slow">O(n²)</span></td>
+                  <td>O(log n)</td>
+                  <td style="color: var(--danger);">Khong</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- When to use -->
+        <div class="content-section">
+          <h2>Khi Nao Su Dung?</h2>
+          
+          <div class="cards-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+            <div class="card">
+              <h4 style="color: #f59e0b;">Bubble Sort</h4>
+              <ul style="color: var(--text-secondary); padding-left: 1.2rem; font-size: 0.9rem;">
+                <li>Mang nho, gan nhu da sap xep</li>
+                <li>Hoc tap, minh hoa</li>
+                <li>Kiem tra mang da sap xep chua</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4 style="color: #ec4899;">Selection Sort</h4>
+              <ul style="color: var(--text-secondary); padding-left: 1.2rem; font-size: 0.9rem;">
+                <li>Can it lan ghi bo nho (Flash)</li>
+                <li>Mang nho</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4 style="color: #22c55e;">Insertion Sort</h4>
+              <ul style="color: var(--text-secondary); padding-left: 1.2rem; font-size: 0.9rem;">
+                <li>Mang nho (n < 50)</li>
+                <li>Mang gan nhu da sap xep</li>
+                <li>Streaming data</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- List Tab -->
+    <div id="list" class="tab-content">
+      <div class="content-section">
+        <h2>ArrayList vs LinkedList</h2>
+        
+        <div class="comparison-grid">
+          <div class="comparison-card arraylist">
+            <h4><span style="color: #6366f1;">&#9679;</span> ArrayList</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+              Mang dong - Du lieu luu tru lien tuc trong bo nho
+            </p>
+            <ul class="op-list">
+              <li>
+                <span>get(index)</span>
+                <span class="complexity fast">O(1)</span>
+              </li>
+              <li>
+                <span>add() cuoi</span>
+                <span class="complexity fast">O(1)</span>
+              </li>
+              <li>
+                <span>add() dau</span>
+                <span class="complexity slow">O(n)</span>
+              </li>
+              <li>
+                <span>add() giua</span>
+                <span class="complexity slow">O(n)</span>
+              </li>
+              <li>
+                <span>remove() giua</span>
+                <span class="complexity slow">O(n)</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="comparison-card linkedlist">
+            <h4><span style="color: #22c55e;">&#9679;</span> LinkedList</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+              Danh sach lien ket doi - Node noi nhau bang con tro
+            </p>
+            <ul class="op-list">
+              <li>
+                <span>get(index)</span>
+                <span class="complexity slow">O(n)</span>
+              </li>
+              <li>
+                <span>add() cuoi</span>
+                <span class="complexity fast">O(1)</span>
+              </li>
+              <li>
+                <span>addFirst()</span>
+                <span class="complexity fast">O(1)</span>
+              </li>
+              <li>
+                <span>add() giua</span>
+                <span class="complexity medium">O(1)*</span>
+              </li>
+              <li>
+                <span>removeFirst()</span>
+                <span class="complexity fast">O(1)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quick-summary" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1)); border: 1px solid rgba(99, 102, 241, 0.3);">
+          <h3>&#128161; Khi nao dung cai nao?</h3>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+            <div style="background: var(--bg-card); padding: 1rem; border-radius: 8px;">
+              <strong style="color: #6366f1;">ArrayList</strong>
+              <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                Truy cap theo index thuong xuyen, duyet tuyen tu, it them/xoa giua
+              </p>
+            </div>
+            <div style="background: var(--bg-card); padding: 1rem; border-radius: 8px;">
+              <strong style="color: #22c55e;">LinkedList</strong>
+              <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                Them/xoa o dau thuong xuyen, xu ly nhu Stack/Queue, Undo/Redo
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Tab -->
+    <div id="search" class="tab-content">
+      <div class="content-section">
+        <h2>Thuong Toan Tim Kiem</h2>
+        
+        <div class="comparison-grid">
+          <div class="sort-card">
+            <h3><span style="color: #6366f1;">1.</span> Linear Search</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+              Duyet tuyen tu tung phan tu cho den khi tim thay.
+            </p>
+            <div class="complexity-bar">
+              <span class="complexity-item worst">O(n)</span>
+              <span style="color: var(--text-muted);"> - Tim tuyen tu</span>
+            </div>
+          </div>
+
+          <div class="sort-card">
+            <h3><span style="color: #22c55e;">2.</span> Binary Search</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+              Chia doi mang, so sanh voi phan tu giua, loai bo nua mang.
+            </p>
+            <div class="complexity-bar">
+              <span class="complexity-item fast">O(log n)</span>
+              <span style="color: var(--text-muted);"> - Nhanh hon nhieu</span>
+            </div>
+            <p style="color: var(--warning); font-size: 0.85rem; margin-top: 0.5rem;">
+              &#9888; <strong>Yeu cau:</strong> Mang da duoc sap xep!
+            </p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">BinarySearch.java</div>
+          <pre><code><span class="keyword">public int</span> <span class="function">binarySearch</span>(<span class="keyword">int</span>[] arr, <span class="keyword">int</span> target) {
+    <span class="keyword">int</span> left = <span class="number">0</span>;
+    <span class="keyword">int</span> right = arr.length - <span class="number">1</span>;
+    
+    <span class="keyword">while</span> (left <= right) {
+        <span class="keyword">int</span> mid = left + (right - left) / <span class="number">2</span>;
+        
+        <span class="keyword">if</span> (arr[mid] == target) {
+            <span class="keyword">return</span> mid; <span class="comment">// Tim thay</span>
+        } <span class="keyword">else if</span> (arr[mid] < target) {
+            left = mid + <span class="number">1</span>; <span class="comment">// Tim nua phai</span>
+        } <span class="keyword">else</span> {
+            right = mid - <span class="number">1</span>; <span class="comment">// Tim nua trai</span>
+        }
+    }
+    
+    <span class="keyword">return</span> -<span class="number">1</span>; <span class="comment">// Khong tim thay</span>
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stack Queue Tab -->
+    <div id="stackqueue" class="tab-content">
+      <div class="content-section">
+        <h2>Stack va Queue</h2>
+        
+        <div class="comparison-grid">
+          <div class="sort-card" style="border-left: 4px solid #f59e0b;">
+            <h3><span style="color: #f59e0b;">Stack</span> (LIFO)</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+              Last In First Out - Vao sau ra truoc
+            </p>
+            <div class="code-block" style="margin: 0;">
+              <pre><code>Stack&lt;Integer&gt; stack = <span class="keyword">new</span> Stack&lt;&gt;();
+stack.push(<span class="number">1</span>);  <span class="comment">// [1]</span>
+stack.push(<span class="number">2</span>);  <span class="comment">// [1, 2]</span>
+stack.push(<span class="number">3</span>);  <span class="comment">// [1, 2, 3]</span>
+stack.pop();     <span class="comment">// Lay ra 3</span>
+stack.peek();    <span class="comment">// Xem 2</span></code></pre>
+            </div>
+          </div>
+
+          <div class="sort-card" style="border-left: 4px solid #22c55e;">
+            <h3><span style="color: #22c55e;">Queue</span> (FIFO)</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+              First In First Out - Vao truoc ra truoc
+            </p>
+            <div class="code-block" style="margin: 0;">
+              <pre><code>Queue&lt;Integer&gt; queue = <span class="keyword">new</span> LinkedList&lt;&gt;();
+queue.offer(<span class="number">1</span>);  <span class="comment">// [1]</span>
+queue.offer(<span class="number">2</span>);  <span class="comment">// [1, 2]</span>
+queue.offer(<span class="number">3</span>);  <span class="comment">// [1, 2, 3]</span>
+queue.poll();    <span class="comment">// Lay ra 1</span>
+queue.peek();   <span class="comment">// Xem 2</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-summary">
+          <h3>&#128161; Ung dung thuc te</h3>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+            <div>
+              <strong style="color: #f59e0b;">Stack:</strong>
+              <ul style="color: var(--text-secondary); padding-left: 1.2rem; font-size: 0.9rem; margin-top: 0.5rem;">
+                <li>Undo/Redo</li>
+                <li>Bieu thuc toan hoc</li>
+                <li>Go back trong trinh duyet</li>
+              </ul>
+            </div>
+            <div>
+              <strong style="color: #22c55e;">Queue:</strong>
+              <ul style="color: var(--text-secondary); padding-left: 1.2rem; font-size: 0.9rem; margin-top: 0.5rem;">
+                <li>Xu ly tuyen tinh (printer)</li>
+                <li>BFS - Duyet do thi</li>
+                <li>Hang doi xu ly</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div style="display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+      <a href="sql.html" class="btn btn-secondary">&#8592; SQL</a>
+      <a href="testing.html" class="btn btn-primary">Tiep: Testing &#8594;</a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>SystemEX Fresher 2026 | Ma ung tuyen: <strong>FS2609_0181</strong></p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">&#8593;</button>
+
+  <script>
+    function showTab(tabId) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      // Show selected tab
+      document.getElementById(tabId).classList.add('active');
+      event.target.classList.add('active');
+    }
+    
+    window.addEventListener('scroll', () => {
+      const btn = document.querySelector('.back-to-top');
+      btn.classList.toggle('visible', window.scrollY > 300);
+    });
+  </script>
+</body>
+</html>
