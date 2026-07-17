@@ -16,7 +16,7 @@
   <rect width="600" height="500" fill="url(#bgGrad)" rx="12"/>
   
   <!-- Title -->
-  <text x="300" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#1e293b">4 TÌnh ch•t OOP</text>
+  <text x="300" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#1e293b">4 TÌnh ch?t OOP</text>
   
   <!-- Central OOP Circle -->
   <circle cx="300" cy="250" r="60" fill="#6366f1" filter="url(#shadow)"/>
@@ -27,36 +27,36 @@
   <g transform="translate(80, 80)">
     <rect x="0" y="0" width="140" height="100" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" filter="url(#shadow)"/>
     <text x="70" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#92400e">Encapsulation</text>
-    <text x="70" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#78716c">(Ûng gÛi)</text>
+    <text x="70" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#78716c">(Dong goi)</text>
     <text x="70" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#57534e">private/public</text>
-    <text x="70" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#57534e">B£o v« dÔ li«u</text>
+    <text x="70" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#57534e">Bao ve du lieu</text>
   </g>
   
   <!-- Abstraction - Top Right -->
   <g transform="translate(380, 80)">
     <rect x="0" y="0" width="140" height="100" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" filter="url(#shadow)"/>
     <text x="70" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#1e40af">Abstraction</text>
-    <text x="70" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#78716c">(TrÎu t∞„ng)</text>
+    <text x="70" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#78716c">(Truu tuong)</text>
     <text x="70" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#57534e">abstract/interface</text>
-    <text x="70" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#57534e">®n chi tiøt</text>
+    <text x="70" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#57534e">An chi tiet</text>
   </g>
   
   <!-- Inheritance - Bottom Left -->
   <g transform="translate(80, 320)">
     <rect x="0" y="0" width="140" height="100" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="2" filter="url(#shadow)"/>
     <text x="70" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#166534">Inheritance</text>
-    <text x="70" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#78716c">(Kø thÎa)</text>
+    <text x="70" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#78716c">(Ke thua)</text>
     <text x="70" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#57534e">extends</text>
-    <text x="70" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#57534e">T·i sÌ dÂng code</text>
+    <text x="70" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#57534e">Tai su dung code</text>
   </g>
   
   <!-- Polymorphism - Bottom Right -->
   <g transform="translate(380, 320)">
     <rect x="0" y="0" width="140" height="100" rx="10" fill="#f3e8ff" stroke="#a855f7" stroke-width="2" filter="url(#shadow)"/>
     <text x="70" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#7e22ce">Polymorphism</text>
-    <text x="70" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#78716c">(a hÏnh)</text>
+    <text x="70" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#78716c">(Da hinh)</text>
     <text x="70" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#57534e">Overload/Override</text>
-    <text x="70" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#57534e">Nhi¡u hÏnh thÈc</text>
+    <text x="70" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#57534e">Nhieu hinh thuc</text>
   </g>
   
   <!-- Arrows -->
@@ -68,7 +68,7 @@
   <!-- Legend -->
   <g transform="translate(20, 460)">
     <text font-family="system-ui, sans-serif" font-size="9" fill="#64748b">
-      <tspan x="0" dy="0">Quan h«: ®n i chi tiøt êí Hi«n ra giao di«n</tspan>
+      <tspan x="0" dy="0">Quan he: An di chi tiet &lt;-&gt; Hien ra giao dien</tspan>
     </text>
   </g>
 </svg>

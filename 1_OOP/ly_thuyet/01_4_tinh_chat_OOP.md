@@ -17,7 +17,7 @@ Lập trình hướng đối tượng (Object-Oriented Programming - OOP) là ph
 
 OOP có 4 tính chất cốt lõi:
 
-![Sơ đồ 4 tính chất OOP](../assets/svg/oop-4-properties.svg)
+![Sơ đồ 4 tính chất OOP](../../assets/svg/oop-4-properties.svg)
 
 ---
 
@@ -152,7 +152,7 @@ public class Main {
 
 ### Các loại kế thừa trong Java
 
-![Sơ đồ các loại Inheritance](../assets/svg/inheritance-types.svg)
+![Sơ đồ các loại Inheritance](../../assets/svg/inheritance-types.svg)
 
 ### Ví dụ triển khai trong Java
 
@@ -264,7 +264,7 @@ public final class Constants {
 
 **Polymorphism** nghĩa là **"nhiều hình thức"**. Trong OOP, đa hình cho phép **cùng một phương thức có thể hoạt động khác nhau** tùy thuộc vào đối tượng đang gọi nó.
 
-![Sơ đồ Polymorphism](../assets/svg/polymorphism.svg)
+![Sơ đồ Polymorphism](../../assets/svg/polymorphism.svg)
 
 ### Hai loại Đa hình
 

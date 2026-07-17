@@ -11,7 +11,7 @@
 
 ## Sơ đồ minh họa
 
-![Thuật toán sắp xếp](../assets/svg/sorting-algorithms.svg)
+![Thuật toán sắp xếp](../../assets/svg/sorting-algorithms.svg)
 
 ---
 

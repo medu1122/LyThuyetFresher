@@ -12,13 +12,13 @@
   <rect width="800" height="600" fill="url(#bgGrad)" rx="12"/>
   
   <!-- Title -->
-  <text x="400" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#1e293b">ArrayList vs LinkedList - C¥u trúc bên trong</text>
+  <text x="400" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#1e293b">ArrayList vs LinkedList - Internal Structure</text>
   
   <!-- ArrayList Section -->
   <g transform="translate(30, 55)">
     <rect x="0" y="0" width="360" height="250" rx="12" fill="white" stroke="#6366f1" stroke-width="2" filter="url(#shadow)"/>
     <text x="180" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#4f46e5">ArrayList</text>
-    <text x="180" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">M£ng Ùng (Dynamic Array)</text>
+    <text x="180" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">Dynamic Array</text>
     
     <!-- Array visualization -->
     <g transform="translate(30, 60)">
@@ -58,15 +58,15 @@
       <!-- Memory arrow -->
       <line x1="0" y1="70" x2="300" y2="70" stroke="#94a3b8" stroke-width="1"/>
       <polygon points="300,70 290,65 290,75" fill="#94a3b8"/>
-      <text x="310" y="74" font-family="system-ui, sans-serif" font-size="8" fill="#64748b">BÙ nhÛ liên tåc</text>
+      <text x="310" y="74" font-family="system-ui, sans-serif" font-size="8" fill="#64748b">Continuous memory</text>
     </g>
     
     <!-- Characteristics -->
     <g transform="translate(15, 130)">
-      <text x="0" y="15" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" Truy c­p: O(1) - Random access</text>
-      <text x="0" y="30" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" Thêm giïa: O(n) - C§n dÝi ph§n tí</text>
-      <text x="0" y="45" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" Thêm cuÑi: O(1) - Amortized</text>
-      <text x="0" y="60" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" BÙ nhÛ: Ít h¡n</text>
+      <text x="0" y="15" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Access: O(1) - Random access</text>
+      <text x="0" y="30" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Add middle: O(n) - Need to shift</text>
+      <text x="0" y="45" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Add end: O(1) - Amortized</text>
+      <text x="0" y="60" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Memory: Less</text>
     </g>
   </g>
   
@@ -74,7 +74,7 @@
   <g transform="translate(410, 55)">
     <rect x="0" y="0" width="360" height="250" rx="12" fill="white" stroke="#22c55e" stroke-width="2" filter="url(#shadow)"/>
     <text x="180" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#16a34a">LinkedList</text>
-    <text x="180" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">Danh sách liên k¿t ôi (Doubly Linked List)</text>
+    <text x="180" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">Doubly Linked List</text>
     
     <!-- Linked List visualization -->
     <g transform="translate(20, 70)">
@@ -129,28 +129,28 @@
     
     <!-- Characteristics -->
     <g transform="translate(15, 155)">
-      <text x="0" y="15" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" Truy c­p: O(n) - C§n duyÇt</text>
-      <text x="0" y="30" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" Thêm giïa: O(1) - N¿u có iterator</text>
-      <text x="0" y="45" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" Thêm/Xóa §u: O(1) - R¥t nhanh</text>
-      <text x="0" y="60" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" BÙ nhÛ: NhiÁu h¡n (c§n con trÏ)</text>
+      <text x="0" y="15" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Access: O(n) - Need to traverse</text>
+      <text x="0" y="30" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Add middle: O(1) - If has iterator</text>
+      <text x="0" y="45" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Add/Remove front: O(1) - Very fast</text>
+      <text x="0" y="60" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Memory: More (need pointers)</text>
     </g>
   </g>
   
   <!-- Comparison Table -->
   <g transform="translate(30, 320)">
     <rect x="0" y="0" width="740" height="130" rx="10" fill="white" stroke="#94a3b8" stroke-width="1" filter="url(#shadow)"/>
-    <text x="370" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">So sánh Ù phéc t¡p</text>
+    <text x="370" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">Complexity Comparison</text>
     
     <!-- Header -->
     <g transform="translate(15, 35)">
       <rect x="0" y="0" width="180" height="25" rx="4" fill="#f1f5f9"/>
-      <text x="90" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#475569">Thao tác</text>
+      <text x="90" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#475569">Operation</text>
       <rect x="190" y="0" width="120" height="25" rx="4" fill="#e0e7ff"/>
       <text x="250" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#4338ca">ArrayList</text>
       <rect x="320" y="0" width="120" height="25" rx="4" fill="#dcfce7"/>
       <text x="380" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#166534">LinkedList</text>
       <rect x="450" y="0" width="200" height="25" rx="4" fill="#fef3c7"/>
-      <text x="550" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#92400e">Nên dùng</text>
+      <text x="550" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#92400e">Use Case</text>
     </g>
     
     <!-- Rows -->
@@ -160,17 +160,17 @@
       <text x="380" y="12" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#ef4444">O(n)</text>
       <text x="550" y="12" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#78716c">ArrayList</text>
       
-      <text x="90" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">add() cuÑi</text>
+      <text x="90" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">add() at end</text>
       <text x="250" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#22c55e">O(1)</text>
       <text x="380" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#22c55e">O(1)</text>
-      <text x="550" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#78716c">C£ hai</text>
+      <text x="550" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#78716c">Both</text>
       
-      <text x="90" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">add() §u</text>
+      <text x="90" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">add() at front</text>
       <text x="250" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#ef4444">O(n)</text>
       <text x="380" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#22c55e">O(1)</text>
       <text x="550" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#78716c">LinkedList</text>
       
-      <text x="90" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">remove() giïa</text>
+      <text x="90" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">remove() middle</text>
       <text x="250" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#ef4444">O(n)</text>
       <text x="380" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#f59e0b">O(1)*</text>
       <text x="550" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#78716c">LinkedList*</text>
@@ -180,19 +180,19 @@
   <!-- When to use -->
   <g transform="translate(30, 465)">
     <rect x="0" y="0" width="360" height="110" rx="10" fill="#ede9fe" stroke="#a78bfa" stroke-width="1"/>
-    <text x="180" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#6d28d9">Nên dùng ArrayList khi:</text>
-    <text x="15" y="45" font-family="system-ui, sans-serif" font-size="9" fill="#5b21b6"> Truy c­p theo index th°Ýng xuyên</text>
-    <text x="15" y="60" font-family="system-ui, sans-serif" font-size="9" fill="#5b21b6"> DuyÇt tu§n tñ (for-each, iterator)</text>
-    <text x="15" y="75" font-family="system-ui, sans-serif" font-size="9" fill="#5b21b6"> Ít thêm/xóa ß §u ho·c giïa</text>
-    <text x="15" y="90" font-family="system-ui, sans-serif" font-size="9" fill="#5b21b6"> C§n ti¿t kiÇm bÙ nhÛ</text>
+    <text x="180" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#6d28d9">Use ArrayList when:</text>
+    <text x="15" y="45" font-family="system-ui, sans-serif" font-size="9" fill="#5b21b6">Frequent index access</text>
+    <text x="15" y="60" font-family="system-ui, sans-serif" font-size="9" fill="#5b21b6">Sequential traversal (for-each)</text>
+    <text x="15" y="75" font-family="system-ui, sans-serif" font-size="9" fill="#5b21b6">Rarely add/remove at front/middle</text>
+    <text x="15" y="90" font-family="system-ui, sans-serif" font-size="9" fill="#5b21b6">Need to save memory</text>
   </g>
   
   <g transform="translate(410, 465)">
     <rect x="0" y="0" width="360" height="110" rx="10" fill="#dcfce7" stroke="#4ade80" stroke-width="1"/>
-    <text x="180" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#15803d">Nên dùng LinkedList khi:</text>
-    <text x="15" y="45" font-family="system-ui, sans-serif" font-size="9" fill="#166534"> Thêm/xóa ß §u th°Ýng xuyên</text>
-    <text x="15" y="60" font-family="system-ui, sans-serif" font-size="9" fill="#166534"> C§n xí lý nh° Stack ho·c Queue</text>
-    <text x="15" y="75" font-family="system-ui, sans-serif" font-size="9" fill="#166534"> Undo/Redo (lËch sí thao tác)</text>
-    <text x="15" y="90" font-family="system-ui, sans-serif" font-size="9" fill="#166534"> Thêm/xóa giïa (có iterator)</text>
+    <text x="180" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#15803d">Use LinkedList when:</text>
+    <text x="15" y="45" font-family="system-ui, sans-serif" font-size="9" fill="#166534">Frequent add/remove at front</text>
+    <text x="15" y="60" font-family="system-ui, sans-serif" font-size="9" fill="#166534">Need Stack or Queue behavior</text>
+    <text x="15" y="75" font-family="system-ui, sans-serif" font-size="9" fill="#166534">Undo/Redo (history)</text>
+    <text x="15" y="90" font-family="system-ui, sans-serif" font-size="9" fill="#166534">Add/remove in middle (with iterator)</text>
   </g>
 </svg>

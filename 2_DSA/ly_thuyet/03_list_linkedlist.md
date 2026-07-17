@@ -13,7 +13,7 @@
 
 ### Cấu trúc bên trong
 
-![So sánh ArrayList vs LinkedList](../assets/svg/arraylist-linkedlist.svg)
+![So sánh ArrayList vs LinkedList](../../assets/svg/arraylist-linkedlist.svg)
 
 ### So sánh chi tiết
 

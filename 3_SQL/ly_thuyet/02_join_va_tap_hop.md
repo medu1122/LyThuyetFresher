@@ -46,7 +46,7 @@ INSERT INTO Departments VALUES
 
 ## Sơ đồ JOIN
 
-![Sơ đồ các loại JOIN trong SQL](../assets/svg/sql-joins.svg)
+![Sơ đồ các loại JOIN trong SQL](../../assets/svg/sql-joins.svg)
 
 ---
 
