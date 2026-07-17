@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8fafc"/>
+      <stop offset="100%" style="stop-color:#e2e8f0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="3" stdDeviation="4" flood-color="#64748b" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  
+  <rect width="800" height="600" fill="url(#bgGrad)" rx="12"/>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#1e293b">ArrayList vs LinkedList - C¥u trúc bên trong</text>
+  
+  <!-- ArrayList Section -->
+  <g transform="translate(30, 55)">
+    <rect x="0" y="0" width="360" height="250" rx="12" fill="white" stroke="#6366f1" stroke-width="2" filter="url(#shadow)"/>
+    <text x="180" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#4f46e5">ArrayList</text>
+    <text x="180" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">M£ng Ùng (Dynamic Array)</text>
+    
+    <!-- Array visualization -->
+    <g transform="translate(30, 60)">
+      <!-- Index row -->
+      <g fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">
+        <text x="15" y="0">0</text>
+        <text x="55" y="0">1</text>
+        <text x="95" y="0">2</text>
+        <text x="135" y="0">3</text>
+        <text x="175" y="0">4</text>
+        <text x="215" y="0">5</text>
+        <text x="255" y="0">...</text>
+      </g>
+      
+      <!-- Array boxes -->
+      <rect x="0" y="8" width="40" height="50" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+      <text x="20" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#4338ca">A</text>
+      
+      <rect x="40" y="8" width="40" height="50" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+      <text x="60" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#4338ca">B</text>
+      
+      <rect x="80" y="8" width="40" height="50" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+      <text x="100" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#4338ca">C</text>
+      
+      <rect x="120" y="8" width="40" height="50" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+      <text x="140" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#4338ca">D</text>
+      
+      <rect x="160" y="8" width="40" height="50" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+      <text x="180" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#4338ca">E</text>
+      
+      <rect x="200" y="8" width="40" height="50" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+      <text x="220" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#4338ca">F</text>
+      
+      <rect x="240" y="8" width="40" height="50" rx="6" fill="#c7d2fe" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,2"/>
+      <text x="260" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#818cf8">null</text>
+      
+      <!-- Memory arrow -->
+      <line x1="0" y1="70" x2="300" y2="70" stroke="#94a3b8" stroke-width="1"/>
+      <polygon points="300,70 290,65 290,75" fill="#94a3b8"/>
+      <text x="310" y="74" font-family="system-ui, sans-serif" font-size="8" fill="#64748b">BÙ nhÛ liên tåc</text>
+    </g>
+    
+    <!-- Characteristics -->
+    <g transform="translate(15, 130)">
+      <text x="0" y="15" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" Truy c­p: O(1) - Random access</text>
+      <text x="0" y="30" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" Thêm giïa: O(n) - C§n dÝi ph§n tí</text>
+      <text x="0" y="45" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" Thêm cuÑi: O(1) - Amortized</text>
+      <text x="0" y="60" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" BÙ nhÛ: Ít h¡n</text>
+    </g>
+  </g>
+  
+  <!-- LinkedList Section -->
+  <g transform="translate(410, 55)">
+    <rect x="0" y="0" width="360" height="250" rx="12" fill="white" stroke="#22c55e" stroke-width="2" filter="url(#shadow)"/>
+    <text x="180" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#16a34a">LinkedList</text>
+    <text x="180" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">Danh sách liên k¿t ôi (Doubly Linked List)</text>
+    
+    <!-- Linked List visualization -->
+    <g transform="translate(20, 70)">
+      <!-- Node 1 -->
+      <rect x="0" y="0" width="50" height="40" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+      <text x="25" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#166534">A</text>
+      <path d="M50,10 L60,10 L60,30 L50,30" fill="none" stroke="#22c55e" stroke-width="2"/>
+      <polygon points="60,20 68,20 60,12 60,28" fill="#22c55e"/>
+      
+      <!-- Node 2 -->
+      <rect x="70" y="0" width="50" height="40" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+      <text x="95" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#166534">B</text>
+      <path d="M120,10 L130,10 L130,30 L120,30" fill="none" stroke="#22c55e" stroke-width="2"/>
+      <polygon points="130,20 138,20 130,12 130,28" fill="#22c55e"/>
+      
+      <!-- Node 3 -->
+      <rect x="140" y="0" width="50" height="40" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+      <text x="165" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#166534">C</text>
+      <path d="M190,10 L200,10 L200,30 L190,30" fill="none" stroke="#22c55e" stroke-width="2"/>
+      <polygon points="200,20 208,20 200,12 200,28" fill="#22c55e"/>
+      
+      <!-- Node 4 -->
+      <rect x="210" y="0" width="50" height="40" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+      <text x="235" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#166534">D</text>
+      <path d="M260,10 L270,10 L270,30 L260,30" fill="none" stroke="#22c55e" stroke-width="2"/>
+      <polygon points="270,20 278,20 270,12 270,28" fill="#22c55e"/>
+      
+      <!-- NULL -->
+      <rect x="280" y="0" width="50" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,2"/>
+      <text x="305" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#94a3b8">null</text>
+      
+      <!-- Label -->
+      <text x="155" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#64748b">next</text>
+      
+      <!-- Prev arrows below -->
+      <g transform="translate(0, 65)">
+        <path d="M50,30 L60,30 L60,10 L50,10" fill="none" stroke="#94a3b8" stroke-width="1"/>
+        <polygon points="50,20 42,20 50,12 50,28" fill="#94a3b8"/>
+        
+        <path d="M120,30 L130,30 L130,10 L120,10" fill="none" stroke="#94a3b8" stroke-width="1"/>
+        <polygon points="120,20 112,20 120,12 120,28" fill="#94a3b8"/>
+        
+        <path d="M190,30 L200,30 L200,10 L190,10" fill="none" stroke="#94a3b8" stroke-width="1"/>
+        <polygon points="190,20 182,20 190,12 190,28" fill="#94a3b8"/>
+        
+        <path d="M260,30 L270,30 L270,10 L260,10" fill="none" stroke="#94a3b8" stroke-width="1"/>
+        <polygon points="260,20 252,20 260,12 260,28" fill="#94a3b8"/>
+        
+        <text x="155" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#94a3b8">prev</text>
+      </g>
+    </g>
+    
+    <!-- Characteristics -->
+    <g transform="translate(15, 155)">
+      <text x="0" y="15" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" Truy c­p: O(n) - C§n duyÇt</text>
+      <text x="0" y="30" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" Thêm giïa: O(1) - N¿u có iterator</text>
+      <text x="0" y="45" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" Thêm/Xóa §u: O(1) - R¥t nhanh</text>
+      <text x="0" y="60" font-family="system-ui, sans-serif" font-size="10" fill="#475569">" BÙ nhÛ: NhiÁu h¡n (c§n con trÏ)</text>
+    </g>
+  </g>
+  
+  <!-- Comparison Table -->
+  <g transform="translate(30, 320)">
+    <rect x="0" y="0" width="740" height="130" rx="10" fill="white" stroke="#94a3b8" stroke-width="1" filter="url(#shadow)"/>
+    <text x="370" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">So sánh Ù phéc t¡p</text>
+    
+    <!-- Header -->
+    <g transform="translate(15, 35)">
+      <rect x="0" y="0" width="180" height="25" rx="4" fill="#f1f5f9"/>
+      <text x="90" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#475569">Thao tác</text>
+      <rect x="190" y="0" width="120" height="25" rx="4" fill="#e0e7ff"/>
+      <text x="250" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#4338ca">ArrayList</text>
+      <rect x="320" y="0" width="120" height="25" rx="4" fill="#dcfce7"/>
+      <text x="380" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#166534">LinkedList</text>
+      <rect x="450" y="0" width="200" height="25" rx="4" fill="#fef3c7"/>
+      <text x="550" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#92400e">Nên dùng</text>
+    </g>
+    
+    <!-- Rows -->
+    <g transform="translate(15, 65)">
+      <text x="90" y="12" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">get(index)</text>
+      <text x="250" y="12" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#22c55e">O(1)</text>
+      <text x="380" y="12" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#ef4444">O(n)</text>
+      <text x="550" y="12" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#78716c">ArrayList</text>
+      
+      <text x="90" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">add() cuÑi</text>
+      <text x="250" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#22c55e">O(1)</text>
+      <text x="380" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#22c55e">O(1)</text>
+      <text x="550" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#78716c">C£ hai</text>
+      
+      <text x="90" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">add() §u</text>
+      <text x="250" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#ef4444">O(n)</text>
+      <text x="380" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#22c55e">O(1)</text>
+      <text x="550" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#78716c">LinkedList</text>
+      
+      <text x="90" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#475569">remove() giïa</text>
+      <text x="250" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#ef4444">O(n)</text>
+      <text x="380" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#f59e0b">O(1)*</text>
+      <text x="550" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#78716c">LinkedList*</text>
+    </g>
+  </g>
+  
+  <!-- When to use -->
+  <g transform="translate(30, 465)">
+    <rect x="0" y="0" width="360" height="110" rx="10" fill="#ede9fe" stroke="#a78bfa" stroke-width="1"/>
+    <text x="180" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#6d28d9">Nên dùng ArrayList khi:</text>
+    <text x="15" y="45" font-family="system-ui, sans-serif" font-size="9" fill="#5b21b6"> Truy c­p theo index th°Ýng xuyên</text>
+    <text x="15" y="60" font-family="system-ui, sans-serif" font-size="9" fill="#5b21b6"> DuyÇt tu§n tñ (for-each, iterator)</text>
+    <text x="15" y="75" font-family="system-ui, sans-serif" font-size="9" fill="#5b21b6"> Ít thêm/xóa ß §u ho·c giïa</text>
+    <text x="15" y="90" font-family="system-ui, sans-serif" font-size="9" fill="#5b21b6"> C§n ti¿t kiÇm bÙ nhÛ</text>
+  </g>
+  
+  <g transform="translate(410, 465)">
+    <rect x="0" y="0" width="360" height="110" rx="10" fill="#dcfce7" stroke="#4ade80" stroke-width="1"/>
+    <text x="180" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#15803d">Nên dùng LinkedList khi:</text>
+    <text x="15" y="45" font-family="system-ui, sans-serif" font-size="9" fill="#166534"> Thêm/xóa ß §u th°Ýng xuyên</text>
+    <text x="15" y="60" font-family="system-ui, sans-serif" font-size="9" fill="#166534"> C§n xí lý nh° Stack ho·c Queue</text>
+    <text x="15" y="75" font-family="system-ui, sans-serif" font-size="9" fill="#166534"> Undo/Redo (lËch sí thao tác)</text>
+    <text x="15" y="90" font-family="system-ui, sans-serif" font-size="9" fill="#166534"> Thêm/xóa giïa (có iterator)</text>
+  </g>
+</svg>

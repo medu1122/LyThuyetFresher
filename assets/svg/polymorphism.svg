@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8fafc"/>
+      <stop offset="100%" style="stop-color:#e2e8f0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="3" stdDeviation="4" flood-color="#64748b" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  
+  <rect width="700" height="400" fill="url(#bgGrad)" rx="12"/>
+  
+  <!-- Title -->
+  <text x="350" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1e293b">Polymorphism - a hình</text>
+  
+  <!-- Compile Time Box -->
+  <g transform="translate(30, 60)">
+    <rect x="0" y="0" width="300" height="150" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" filter="url(#shadow)"/>
+    <text x="150" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#92400e">Compile Time Polymorphism</text>
+    <text x="150" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#78716c">(Static Binding)</text>
+    
+    <rect x="15" y="55" width="270" height="85" rx="8" fill="#fffbeb"/>
+    <text x="150" y="75" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#a16207">Overloading - N¡p chÓng</text>
+    <text x="30" y="95" font-family="monospace" font-size="9" fill="#57534e">int add(int a, int b)</text>
+    <text x="30" y="110" font-family="monospace" font-size="9" fill="#57534e">double add(double a, double b)</text>
+    <text x="30" y="125" font-family="monospace" font-size="9" fill="#57534e">String add(String a, String b)</text>
+    
+    <text x="150" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#78716c">Quy¿t Ënh t¡i Compile Time</text>
+  </g>
+  
+  <!-- Runtime Box -->
+  <g transform="translate(370, 60)">
+    <rect x="0" y="0" width="300" height="150" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" filter="url(#shadow)"/>
+    <text x="150" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#1e40af">Runtime Polymorphism</text>
+    <text x="150" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#78716c">(Dynamic Binding)</text>
+    
+    <rect x="15" y="55" width="270" height="85" rx="8" fill="#eff6ff"/>
+    <text x="150" y="75" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1d4ed8">Overriding - Ghi è</text>
+    <text x="30" y="95" font-family="monospace" font-size="9" fill="#57534e">class Shape { draw(); }</text>
+    <text x="30" y="110" font-family="monospace" font-size="9" fill="#57534e">class Circle extends Shape { draw(); }</text>
+    <text x="30" y="125" font-family="monospace" font-size="9" fill="#57534e">class Rect extends Shape { draw(); }</text>
+    
+    <text x="150" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#78716c">Quy¿t Ënh t¡i Runtime</text>
+  </g>
+  
+  <!-- Example -->
+  <g transform="translate(30, 230)">
+    <rect x="0" y="0" width="640" height="120" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2" filter="url(#shadow)"/>
+    <text x="320" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#166534">Ví då Runtime Polymorphism</text>
+    
+    <rect x="15" y="35" width="610" height="75" rx="6" fill="#fafffe"/>
+    <text x="30" y="55" font-family="monospace" font-size="9" fill="#1e3a5f">Shape shape1 = new Circle(5);   // Upcasting</text>
+    <text x="30" y="70" font-family="monospace" font-size="9" fill="#1e3a5f">Shape shape2 = new Rectangle(4, 6);</text>
+    <text x="30" y="85" font-family="monospace" font-size="9" fill="#1e3a5f">shape1.draw(); // Circle.draw() °ãc gÍi</text>
+    <text x="30" y="100" font-family="monospace" font-size="9" fill="#1e3a5f">shape2.draw(); // Rectangle.draw() °ãc gÍi</text>
+  </g>
+  
+  <!-- Key differences -->
+  <g transform="translate(30, 365)">
+    <text x="0" y="0" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#334155">Khác nhau:</text>
+    <text x="0" y="15" font-family="system-ui, sans-serif" font-size="9" fill="#475569">" Overloading: cùng tên, khác tham sÑ (compile time)</text>
+    <text x="250" y="15" font-family="system-ui, sans-serif" font-size="9" fill="#475569">" Overriding: cùng signature, khác class (runtime)</text>
+  </g>
+</svg>
